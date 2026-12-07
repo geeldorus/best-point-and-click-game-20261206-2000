@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marrowlight Harbor — The Clock That Ate the Dawn</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="game-title">MARROWLIGHT HARBOR</div>
+      <div id="game-subtitle">The Clock That Ate the Dawn</div>
+    </div>
+    <div id="room-banner">
+      <div id="room-name">Lantern Pier</div>
+      <div id="room-mood">the tide is holding its breath</div>
+    </div>
+    <div id="lantern-meter" title="Harbor lanterns relit">
+      <span class="lamp-dot" id="lamp-pier"></span>
+      <span class="lamp-dot" id="lamp-boat"></span>
+      <span class="lamp-dot" id="lamp-belfry"></span>
+      <span id="lamp-label">0 / 3 lanterns</span>
+    </div>
+    <nav id="top-buttons">
+      <button id="btn-journal" type="button">Journal <span class="key">J</span></button>
+      <button id="btn-hint" type="button">Hint <span class="key">H</span></button>
+      <button id="btn-map" type="button">Harbor Map <span class="key">M</span></button>
+      <button id="btn-sound" type="button">Sound: On</button>
+      <button id="btn-menu" type="button">Menu</button>
+    </nav>
+  </header>
+
+  <main id="stage-wrap">
+    <canvas id="scene" width="1280" height="520"></canvas>
+    <div id="hover-label" hidden></div>
+    <div id="toast" hidden></div>
+
+    <aside id="journal" hidden>
+      <div class="panel-head">
+        <h2>Wren's Journal</h2>
+        <button class="panel-close" data-close="journal" type="button">×</button>
+      </div>
+      <div id="quest-now"></div>
+      <h3>Quest Log</h3>
+      <ul id="quest-list"></ul>
+      <h3>Field Notes</h3>
+      <ul id="note-list"></ul>
+      <h3>Achievements <span id="ach-count"></span></h3>
+      <ul id="ach-list"></ul>
+    </aside>
+
+    <aside id="map-panel" hidden>
+      <div class="panel-head">
+        <h2>Harbor Map</h2>
+        <button class="panel-close" data-close="map-panel" type="button">×</button>
+      </div>
+      <p class="panel-note">Places Wren has found. Click one to walk there.</p>
+      <div id="map-rooms"></div>
+      <h3>Chapter Select</h3>
+      <p class="panel-note">Replay a chapter with its starting kit. Your saved game is kept apart.</p>
+      <div id="chapter-list"></div>
+    </aside>
+
+    <div id="menu-panel">
+      <div class="menu-card">
+        <h1>Marrowlight Harbor</h1>
+        <p class="menu-tag">The Clock That Ate the Dawn</p>
+        <p class="menu-story">At 4:44 this morning the Dawn Clock stopped, the tide froze
+        mid-sigh, and every harbor lantern went out. You are <b>Wren Hallow</b>, the
+        lantern keeper's apprentice. Relight the three harbor lanterns, wind the
+        clock, and decide what the dawn is worth.</p>
+        <div class="menu-buttons">
+          <button id="btn-new" type="button">New Game</button>
+          <button id="btn-continue" type="button">Continue</button>
+          <button id="btn-how" type="button">How to Play</button>
+        </div>
+        <div id="how-box" hidden>
+          <p><b>Click</b> a glowing hotspot to walk to it and use it. Pick a verb —
+          Look, Talk, Take, Use — or just click and Wren will do the sensible thing.</p>
+          <p><b>Inventory:</b> click an object to select it, then click a hotspot to use
+          it there, or click a second object to combine them. Right-click an object
+          to examine it.</p>
+          <p><b>Keys:</b> J journal · H hint · M map · 1–4 verbs · Esc close panels.
+          Progress saves itself in your browser.</p>
+        </div>
+        <p class="menu-foot">9 rooms · 6 named souls (one is a gull) · 15 objects · 3 endings</p>
+      </div>
+    </div>
+
+    <div id="ending-panel" hidden>
+      <div class="menu-card">
+        <p class="ending-kicker" id="ending-kicker">ENDING</p>
+        <h1 id="ending-title">Dawn Returns</h1>
+        <p class="menu-story" id="ending-text"></p>
+        <p class="menu-foot" id="ending-stats"></p>
+        <div class="menu-buttons">
+          <button id="btn-ending-again" type="button">Play Again</button>
+          <button id="btn-ending-keep" type="button">Keep Exploring</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="bottombar">
+    <section id="dialogue-box">
+      <div id="speaker-row">
+        <span id="speaker-name">Wren Hallow</span>
+        <span id="speaker-mood">determined</span>
+      </div>
+      <p id="dialogue-text">The tide stopped at 4:44 and nobody has blinked since. Fine. I'll relight this harbor myself.</p>
+      <div id="choice-row"></div>
+    </section>
+    <section id="verb-box">
+      <button class="verb" data-verb="look" type="button">👁 Look</button>
+      <button class="verb" data-verb="talk" type="button">💬 Talk</button>
+      <button class="verb" data-verb="take" type="button">✋ Take</button>
+      <button class="verb active" data-verb="use" type="button">⚙ Use</button>
+    </section>
+    <section id="inventory-box">
+      <div id="inventory-head">
+        <span>Satchel</span><span id="selected-label">nothing selected</span>
+      </div>
+      <div id="inventory"></div>
+    </section>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
